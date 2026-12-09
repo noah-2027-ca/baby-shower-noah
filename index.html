@@ -3,97 +3,111 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Baby Shower Noah</title>
+
+<title>Baby Shower Noah Isac Peña Peralta</title>
 
 <style>
 
 *{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
 }
 
 body{
-    font-family: 'Segoe UI', sans-serif;
-    background:#f5fffd;
+background:#f6fdff;
 }
 
 .hero{
-    min-height:100vh;
-    background:linear-gradient(135deg,#AEE6FF,#B8F2E6);
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    padding:30px;
+background:linear-gradient(135deg,#AEE6FF,#B8F2E6);
+padding:60px 20px;
+text-align:center;
+}
+
+.hero h1{
+font-size:3rem;
+color:#ffffff;
+margin-bottom:20px;
+}
+
+.hero p{
+font-size:1.2rem;
+color:white;
+}
+
+.container{
+max-width:900px;
+margin:auto;
+padding:30px;
 }
 
 .card{
-    background:white;
-    max-width:800px;
-    width:100%;
-    border-radius:30px;
-    padding:50px;
-    text-align:center;
-    box-shadow:0 15px 40px rgba(0,0,0,0.12);
-}
-
-.icon{
-    font-size:90px;
-    margin-bottom:20px;
-}
-
-h1{
-    color:#5C9EDC;
-    font-size:4rem;
-    margin-bottom:15px;
+background:white;
+padding:30px;
+border-radius:25px;
+box-shadow:0 10px 30px rgba(0,0,0,.08);
+margin-bottom:25px;
 }
 
 h2{
-    color:#4B5563;
-    font-weight:400;
-    margin-bottom:25px;
-}
-
-.descripcion{
-    color:#6B7280;
-    font-size:1.2rem;
-    line-height:1.8;
-    margin-bottom:30px;
+color:#4B5563;
+margin-bottom:15px;
 }
 
 .info{
-    background:#F0FCF8;
-    border-radius:20px;
-    padding:25px;
-    margin-top:20px;
+font-size:1.1rem;
+line-height:2;
+color:#444;
 }
 
-.info p{
-    font-size:1.2rem;
-    margin:15px 0;
-    color:#374151;
+form{
+display:flex;
+flex-direction:column;
+gap:15px;
+}
+
+input,select{
+padding:14px;
+border:1px solid #d1d5db;
+border-radius:12px;
+font-size:1rem;
+}
+
+button{
+background:#5C9EDC;
+color:white;
+padding:15px;
+border:none;
+border-radius:12px;
+cursor:pointer;
+font-size:1rem;
+font-weight:bold;
+}
+
+button:hover{
+background:#4b8bc7;
+}
+
+.success{
+background:#dcfce7;
+padding:15px;
+border-radius:12px;
+margin-top:15px;
+display:none;
 }
 
 .footer{
-    margin-top:30px;
-    color:#6B7280;
-    font-size:1.1rem;
+text-align:center;
+padding:30px;
+color:#6b7280;
 }
 
-@media(max-width:768px){
-
-    h1{
-        font-size:2.5rem;
-    }
-
-    h2{
-        font-size:1.2rem;
-    }
-
-    .card{
-        padding:30px;
-    }
-
+.regalo-box{
+background:#f0fcf8;
+padding:20px;
+border-radius:15px;
+margin-top:10px;
 }
 
 </style>
@@ -103,37 +117,170 @@ h2{
 
 <section class="hero">
 
-<div class="card">
+<h1>🧸 Baby Shower Noah</h1>
 
-<div class="icon">🧸☁️💙💚</div>
-
-<h1>Baby Shower Noah</h1>
-
-<h2>¡Estamos esperando a nuestro pequeño príncipe!</h2>
-
-<p class="descripcion">
-Un pequeño milagro está en camino y queremos compartir
-con ustedes este momento tan especial lleno de amor,
-alegría y bendiciones.
+<p>
+Celebremos juntos la llegada de
+<strong>Noah Isac Peña Peralta</strong>
 </p>
 
+</section>
+
+<div class="container">
+
+<div class="card">
+
+<h2>💙 Invitan</h2>
+
 <div class="info">
+Ángel Peña & Carol Peralta
+</div>
 
-<p>📅 <strong>Fecha:</strong> 25 de Diciembre de 2026</p>
+</div>
 
-<p>⏰ <strong>Hora:</strong> 9:00 AM</p>
+<div class="card">
 
-<p>🏡 <strong>Lugar:</strong> Casa Habitación</p>
+<h2>📅 Información del Evento</h2>
+
+<div class="info">
+📅 Fecha: 25 de diciembre de 2026<br>
+🕘 Hora: 9:00 AM<br>
+🏡 Lugar: Casa Habitación
+</div>
+
+</div>
+
+<div class="card">
+
+<h2>🎁 Selecciona tu regalo y confirma asistencia</h2>
+
+<form id="formulario">
+
+<input
+type="text"
+id="nombre"
+placeholder="Nombre completo"
+required>
+
+<select id="regalo" required>
+<option>Cargando regalos...</option>
+</select>
+
+<button type="submit">
+Confirmar asistencia
+</button>
+
+</form>
+
+<div class="success" id="resultado"></div>
+
+</div>
 
 </div>
 
 <div class="footer">
-💙 Gracias por acompañarnos en la celebración de la llegada de Noah 💚
+🧸 Gracias por acompañarnos en este momento tan especial 💚
 </div>
 
-</div>
+<script>
 
-</section>
+const API =
+"https://script.google.com/macros/s/AKfycbxzcjNQzYy_GMsSRktZhG15nvoCWLkRI3ZCwkRFqtamEtVgED2qvlX1o20WxTAIKIWO/exec";
+
+async function cargarRegalos(){
+
+const select=document.getElementById('regalo');
+
+try{
+
+const respuesta=await fetch(API);
+
+const regalos=await respuesta.json();
+
+select.innerHTML='';
+
+regalos.forEach(regalo=>{
+
+const option=document.createElement('option');
+
+option.value=regalo;
+option.textContent=regalo;
+
+select.appendChild(option);
+
+});
+
+}catch(error){
+
+select.innerHTML='<option>Error al cargar regalos</option>';
+
+}
+
+}
+
+cargarRegalos();
+
+document
+.getElementById("formulario")
+.addEventListener("submit",async function(e){
+
+e.preventDefault();
+
+const nombre=
+document.getElementById("nombre").value;
+
+const regalo=
+document.getElementById("regalo").value;
+
+const respuesta=
+document.getElementById("resultado");
+
+try{
+
+await fetch(API,{
+method:"POST",
+body:JSON.stringify({
+nombre:nombre,
+telefono:"",
+regalo:regalo
+})
+});
+
+respuesta.style.display="block";
+
+respuesta.innerHTML=
+"✅ Gracias por confirmar.<br><br>" +
+"<strong>Nombre:</strong> " + nombre + "<br>" +
+"<strong>Regalo:</strong> " + regalo;
+
+const mensaje=
+`Hola. Confirmo mi asistencia al Baby Shower de Noah Isac Peña Peralta.
+
+Nombre: ${nombre}
+
+Regalo seleccionado: ${regalo}`;
+
+window.open(
+`https://wa.me/50588931135?text=${encodeURIComponent(mensaje)}`,
+"_blank"
+);
+
+document.getElementById("formulario").reset();
+
+cargarRegalos();
+
+}catch(error){
+
+respuesta.style.display="block";
+
+respuesta.innerHTML=
+"❌ Ocurrió un error al registrar la confirmación.";
+
+}
+
+});
+
+</script>
 
 </body>
 </html>
